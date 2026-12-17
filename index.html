@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jogue Sudoku e explore sua representação como um grafo de 81 vértices.">
+  <title>Sudoku — Coloração de Grafos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="disciplina">TEORIA DOS GRAFOS · ATIVIDADE 4</p>
+      <h1>Sudoku <span>— Coloração de Grafos</span></h1>
+      <p>Resolva o Sudoku e veja como linhas, colunas e blocos se conectam em um grafo.</p>
+    </header>
+
+    <section class="painel controles" aria-label="Controles da partida">
+      <div class="ajuste">
+        <label for="pistas">Pistas para o próximo tabuleiro</label>
+        <output id="quantidade" for="pistas">30</output>
+        <div class="escala"><span>17</span><input id="pistas" type="range" min="17" max="81" step="1" value="30" disabled><span>81</span></div>
+      </div>
+      <div class="acoes">
+        <button id="gerar" class="principal" disabled>Gerar Sudoku</button>
+        <button id="resolver" disabled>Resolver Sudoku</button>
+        <button id="reiniciar" disabled>Reiniciar tabuleiro</button>
+      </div>
+      <p class="nota">A resolução automática usa apenas as pistas originais e substitui os números que você inseriu.</p>
+    </section>
+
+    <p id="estado" class="estado" role="status" aria-live="polite">Carregando o Pyodide e as bibliotecas de Python…</p>
+    <noscript><p>Ative o JavaScript para gerar e resolver o Sudoku.</p></noscript>
+
+    <div class="bancada">
+      <section class="painel jogo" aria-labelledby="titulo-tabuleiro">
+        <h2 id="titulo-tabuleiro">Tabuleiro</h2>
+        <dl class="metricas">
+          <div><dt>Pistas atuais</dt><dd id="pistas-atuais">—</dd></div>
+          <div><dt>Células vazias</dt><dd id="vazias">—</dd></div>
+          <div><dt>Tempo do algoritmo</dt><dd id="tempo">—</dd></div>
+        </dl>
+        <div id="tabuleiro" class="tabuleiro" role="group" aria-label="Grade de Sudoku de 9 por 9"></div>
+        <div id="teclado" class="teclado" role="group" aria-label="Teclado numérico"></div>
+        <p class="chave"><span class="amostra-pista">Pista</span><span class="amostra-manual">Manual</span><span class="amostra-algoritmo">Calculado</span><span class="amostra-conflito">Conflito</span></p>
+      </section>
+
+      <section class="painel visualizacao" aria-labelledby="titulo-grafo">
+        <h2 id="titulo-grafo">Grafo do Sudoku</h2>
+        <p id="dimensoes" class="dimensoes">81 vértices · 810 arestas · grau 20</p>
+        <p class="nota">Cada vértice ocupa a posição da célula correspondente. Selecione uma célula para destacar suas 20 arestas.</p>
+        <div id="grafo" class="grafo" aria-hidden="true"></div>
+        <p id="foco-grafo" class="nota">Arestas em destaque na linha 5, coluna 5.</p>
+        <ul id="legenda" class="legenda" aria-label="Legenda das cores do grafo"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
